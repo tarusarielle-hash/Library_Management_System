@@ -19,6 +19,7 @@ AVAILABLE = "Available"
 BORROWED = "Borrowed"
 ACTIVE = "Active"
 INACTIVE = "Inactive"
+SUSPENDED = "Suspended"
 
 
 def hash_password(password, salt=None):
@@ -88,23 +89,26 @@ class Member:
             return False
 
     def borrow_copy(self, book_copy):
-        if self.membership_status == INACTIVE:
-            print(
-                f"Member can not borrow due to {
-                    self.membership_status} status")
+        if not self.is_membership_active():
+            print(f"Member is: {self.membership_status} ,borrowing rejected.")
             return False
         if len(self.borrowed_copies) >= MAX_BORROWED:
             print(f"Borrow limit of {MAX_BORROWED} reached.")
             return False
-        if book_copy.status != AVAILABLE:
-            print("This book copy is not available")
+        if not book_copy.is_available():
+            print(f"This book copy is: {book_copy.status}")
+            return False
+        if not book_copy.mark_borrowed(self.member_id):
             return False
 
-        self.borrowed_copies.append(book_copy.copy_id)
-        book_copy.status = BORROWED
-        book_copy.borrowed_by = self.member_id
+        borrowing = Borrowing(
+                    borrowing_id =borrowing_id,
+                    member_id=self.member_id,
+                    copy_id=book_copy.copy_id
+                )
+        self.borrowed_copies.append(borrowing)
         print(f"Member ID: {self.member_id} borrowed {book_copy.copy_id}.")
-        return True
+        return borrowing
 
     def return_copy(self, book_copy):
         if book_copy.copy_id not in self.borrowed_copies:
@@ -194,10 +198,8 @@ class BookCopy:
 
     def is_available(self):
         if self.status == AVAILABLE:
-            print("This copy is available.")
             return True
         else:
-            print("This copy is not available.")
             return False
 
     def mark_borrowed(self, member_id):
@@ -260,13 +262,13 @@ class Borrowing:
         end = self.return_date or today
         return max(0, (end - self.due_date).days)
 
-    def calculate_days_remaining(self, due_date):
-        today = date.today()
+    def calculate_days_remaining(self, today=None):
+        today = today or date.today()
         if not isinstance(today, date):
             print("Today must be a date.")
             return None
         if self.return_date is not None:
-            return 0
+            return None
         return max(0, (self.due_date - today).days)
 
     def record_return(self, return_date=None):
