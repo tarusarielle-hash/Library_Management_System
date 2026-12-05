@@ -41,7 +41,7 @@ def hash_password(password, salt=None):
 def _check_date(value, name):
     if not isinstance(value, date):
         raise TypeError(f"{name} must be a date, e.g. date(2026, 12, 3).")
-
+    return value
 
 class Member:
     """A library member who can borrow and return book copies."""
@@ -102,7 +102,7 @@ class Member:
             return False
 
         borrowing = Borrowing(
-                    borrowing_id =borrowing_id,
+                    borrowing_id=f"{self.member_id}-{book_copy.copy_id}",
                     member_id=self.member_id,
                     copy_id=book_copy.copy_id
                 )
@@ -186,25 +186,27 @@ class Book:
 
 
 class BookCopy:
-    def __init__(self, copy_id, book_id, book_copy, status,
-                condition, location, borrowed_by):
+    def __init__(self, copy_id, book_id, condition, location, 
+                status=AVAILABLE,borrowed_by=None):
+        """Create a copy. New copies are available by default."""
         self.copy_id = copy_id
         self.book_id = book_id
-        self.book_copy = book_copy
-        self.status = status
         self.condition = condition
         self.location = location
+        self.status = status
         self.borrowed_by = borrowed_by
 
     def is_available(self):
+        """Return True if the copy can be borrowed."""
         if self.status == AVAILABLE:
             return True
         else:
             return False
 
     def mark_borrowed(self, member_id):
-        if member_id is None:
-            print("A member ID is required")
+        """Record that a member has borrowed the copy."""
+        if not isinstance(member_id, (int,str)) or member_id == "":
+            print("A vaild member ID is required.")
             return False
         if not self.is_available():
             print("This book copy is not available.")
@@ -214,6 +216,7 @@ class BookCopy:
         return True
 
     def mark_returned(self, member_id):
+        """Record that a member has brought this copy back."""
         if self.status != BORROWED or self.borrowed_by != member_id:
             print("This book copy was not borrowed by this member.")
             return False
@@ -222,6 +225,7 @@ class BookCopy:
         return True
 
     def update_condition(self, new_condition):
+        """Change the copy's physical condition (e.g. 'Good', 'Poor')."""
         if not isinstance(new_condition, str):
             print("Condition must be text.")
             return False
