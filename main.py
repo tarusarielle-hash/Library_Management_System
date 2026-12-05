@@ -168,6 +168,8 @@ def main():
         elif choice == "4":
             return_book(member, copies, borrowings)
         elif choice == "5":
+            show_my_borrowings(member, borrowings)
+        elif choice == "6":    
             print("Goodbye!")
             break  # leaves the while loop, which ends the program
         else:
