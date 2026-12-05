@@ -83,13 +83,14 @@ class Member:
         return hmac.compare_digest(self.password_hash, new_hash)
 
     def is_membership_active(self):
+        """Checks if the membership is active."""
         if self.membership_status == ACTIVE:
             return True
         else:
             return False
 
     def borrow_copy(self, book_copy):
-        if not self.is_membership_active():
+        if self.is_membership_active():
             print(f"Member is: {self.membership_status} ,borrowing rejected.")
             return False
         if len(self.borrowed_copies) >= MAX_BORROWED:
@@ -134,8 +135,18 @@ class Member:
         else:
             return False
 
+    def display_member_info(self):
+        """Prints the members details"""
+        print(f"Member_id:  {self.member_id}" )
+        print(f"Membership_status: {self.membership_status}")
+        print(f"First_name:  {self.first_name}") 
+        print(f"Last_name:  {self.last_name}")
+        print(f"Registration date:  {self.registration_date}")
+        print(f"Email:  {self.email}")
+
 
 class Book:
+    """A book's details (title, author, etc.), not a physical copy."""
     def __init__(
             self,
             book_id,
@@ -183,6 +194,17 @@ class Book:
             "published_date": str(self.published_date),
             "genre": self.genre,
         }
+    def display(self):
+        """Print all of the book's details."""
+        print(f"Book ID:  {self.book_id}")
+        print(f"Title:  {self.title}")
+        print(f"Author:  {self.author}")
+        print(f"Publisher:  {self.published_date}")
+        print(f"Genre:  {self.genre}")
+
+    def get_title(self):
+        """Return the book title."""
+        return self.title
 
 
 class BookCopy:
