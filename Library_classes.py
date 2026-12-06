@@ -43,11 +43,12 @@ def _check_date(value, name):
         raise TypeError(f"{name} must be a date, e.g. date(2026, 12, 3).")
     return value
 
+
 class Member:
     """A library member who can borrow and return book copies."""
 
     def __init__(self, member_id, membership_status, first_name, last_name,
-                registration_date, email, password):
+            registration_date, email, password):
         """This holds the attributes of a member"""
         if not isinstance(password, str) or not (
             MIN_PASSWORD_LENGTH <= len(password) <= MAX_PASSWORD_LENGTH
@@ -137,9 +138,9 @@ class Member:
 
     def display_member_info(self):
         """Prints the members details"""
-        print(f"Member_id:  {self.member_id}" )
+        print(f"Member_id:  {self.member_id}")
         print(f"Membership_status: {self.membership_status}")
-        print(f"First_name:  {self.first_name}") 
+        print(f"First_name:  {self.first_name}")
         print(f"Last_name:  {self.last_name}")
         print(f"Registration date:  {self.registration_date}")
         print(f"Email:  {self.email}")
@@ -194,6 +195,7 @@ class Book:
             "published_date": str(self.published_date),
             "genre": self.genre,
         }
+
     def display(self):
         """Print all of the book's details."""
         print(f"Book ID:  {self.book_id}")
@@ -208,8 +210,8 @@ class Book:
 
 
 class BookCopy:
-    def __init__(self, copy_id, book_id, condition, location, 
-                status=AVAILABLE,borrowed_by=None):
+    def __init__(self, copy_id, book_id, condition, location,
+            status=AVAILABLE, borrowed_by=None):
         """Create a copy. New copies are available by default."""
         self.copy_id = copy_id
         self.book_id = book_id
@@ -227,7 +229,7 @@ class BookCopy:
 
     def mark_borrowed(self, member_id):
         """Record that a member has borrowed the copy."""
-        if not isinstance(member_id, (int,str)) or member_id == "":
+        if not isinstance(member_id, (int, str)) or member_id == "":
             print("A vaild member ID is required.")
             return False
         if not self.is_available():
@@ -261,7 +263,7 @@ class BookCopy:
 
 class Borrowing:
     def __init__(self, borrowing_id, member_id, copy_id,
-                borrow_date=None, due_date=None, return_date=None):
+            borrow_date=None, due_date=None, return_date=None):
         today = date.today()
 
         borrow_date = _check_date(borrow_date or today, "borrow_date")
