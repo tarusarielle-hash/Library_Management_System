@@ -1,0 +1,3 @@
+member_id,first_name,last_name,membership_status,registration_date,email,password_hash
+1,Ana,Lee,True,2026-12-05,ana@gmail.com,8bd1720e9c09a6e1907ba8985802ef16.f4a43cbc334497bb833f5e210dd09cc2e6c28e913640c63ce62c2ee7d19441ca
+2,Sam,Cruz,True,2026-11-20,sam@gmail.com,613b8c1d4962baa0b38bd3beef4a06a8.e7e51c8068b2df8726181e69d1becd38186b119ef7a811d67173a0a9449901da
