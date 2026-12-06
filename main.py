@@ -45,19 +45,20 @@ def read_int(prompt):
         except ValueError:
             print("Please enter a number.")
 
-def login(members):
-    """Ask for ID and password. Return the member, or None if it fails."""
-    for _ in range(MAX_LOGIN_ATTEMPTS):
-        member = members.get(read_int("Member ID: "))   # .get() returns None for an unknown ID instead of crashing.
-        password = input("Password: ")
 
-        if member and member.check_password(password):
-            print(f"\nWelcome, {member.first_name}!")
-            return member
+def login(members):
+        """Ask for ID and password. Return the member, or None if it fails."""
+        for _ in range(MAX_LOGIN_ATTEMPTS):
+            member = members.get(read_int("Member ID: "))   # .get() returns None for an unknown ID instead of crashing.
+            password = input("Password: ")
+
+            if member and member.check_password(password):
+                print(f"\nWelcome, {member.first_name}!")
+                return member
         
-        print("Wrong ID or password.")
-        print("Too many failed attempts.")
-        return None
+            print("Wrong ID or password.")
+            print("Too many failed attempts.")
+            return None
 
 def search_book(books):
     """Ask for a title, author or genre and display matching books."""
