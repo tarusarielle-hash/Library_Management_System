@@ -93,7 +93,7 @@ def show_available_copies(books, copies):
 def borrow_book(member, copies, borrowings):
     """Let the member borrow a copy and create a Borrowing record."""
     copy_id = read_int("Enter the copy ID to borrow: ")
-    copy = copies.get(copy_id)
+    copy = copies.get(copy.copy_id)
     if copy is None:
         print("Copy not found.")
         return
@@ -119,17 +119,17 @@ def restore_borrowed_books(member, copies, borrowings):
             continue 
         copy.status = BORROWED
         copy.borrowed_by = record.member_id
-        member.borrowed_copies.append(copy)
+        member.borrowed_copies.append(copy.copy_id)
 
 def return_book(member, copies, borrowings):
     """Let the member return a copy and show any late fine.""" 
     copy_id = read_int("Enter the copy ID to return: ")
-    copy = copies.get(copy_id)
+    copy = copies.get(copy.copy_id)
     if copy is None:
         print("Copy not found.")
         return
     # The function stops here if the member did not borrow this copy.
-    if not member.return_copy(copy):
+    if not member.return_copy(copy.copy_id):
         return
 
     for record in borrowings:
