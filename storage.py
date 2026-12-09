@@ -53,5 +53,5 @@ def load_borrowings(filename):
         raise ValueError("The saved data is damaged. A required column is missing.") from error
 
     except ValueError as error:
-        raise ValueError(f"A value in the data is invalid {error}.") from error 
+        raise ValueError(f"A value in the data is invalid: {error}.") from error 
     return borrowings
