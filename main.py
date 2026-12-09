@@ -197,10 +197,8 @@ def main():
             show_available_copies(books, copies)
         elif choice == "3":
             borrow_book(member, copies, borrowings)
-            save_borrowings(borrowings)
         elif choice == "4":
             return_book(member, copies, borrowings)
-            save_borrowings(borrowings)
         elif choice == "5":
             show_my_borrowings(member, borrowings)
         elif choice == "6":    
