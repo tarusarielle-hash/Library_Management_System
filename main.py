@@ -136,7 +136,7 @@ def show_my_borrowings(member, borrowings):
         return
     for record in current:
         if record.days_overdue() > 0:
-            status = f"OVERDUE by {record.days_overdue()} day(s)"
+            status = "OVERDUE"
         print(f"Copy {record.copy_id}: due {record.due_date} ({status})")
 
 def main():
