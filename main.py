@@ -109,7 +109,6 @@ def borrow_book(member, copies, borrowings):
         record = Borrowing(next_borrowing_id, member.member_id, copy_id)
         borrowings.append(record)
         print(f"Due date: {record.due_date}") 
-        save_borrowings(borrowings)
 
 def restore_borrowed_books(member, copies, borrowings):
     """Restores the books that the member borrowed."""
@@ -179,6 +178,7 @@ def main():
     member = login(members)
     if member is None:
         return # failed login, so the program ends here
+    restore_borrowed_books(member, copies, borrowings)
 
     # Keep showing the menu until the user chooses Quit
     while True:
