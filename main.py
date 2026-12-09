@@ -6,6 +6,7 @@ from storage import load_borrowings, save_borrowings, BORROWINGS_FILE
 from datetime import date
 
 MAX_LOGIN_ATTEMPTS = 3
+BORROWED = "Borrowed"
 
 
 def create_sample_data():
@@ -99,11 +100,26 @@ def borrow_book(member, copies, borrowings):
     # The borrow_copy() function checks the membership, limit and availabilty, and
     # returns True if the borrow went through
     if member.borrow_copy(copy):
-        # ID is the next number in the list. Dates defaukt to today
+        # ID is the next number in the list. Dates default to today
         # and a due_date 14 days later.
         record = Borrowing(len(borrowings) + 1, member.member_id, copy_id)
         borrowings.append(record)
         print(f"Due date: {record.due_date}")
+
+def restore_borrowed_books(member, copies, borrowings):
+    """Restores the books that the member borrowed."""
+    for record in borrowings:
+        if record.return_date:
+            continue
+        copy = copies.get(record.copy_id)
+        if copy is None:
+            print(f"Copy {record.copy_id} not found.")
+            continue
+        if record.member_id != member.member_id:
+            continue 
+        copy.status = BORROWED
+        copy.borrowed_by = record.member_id
+        member.borrowed_copies.append(copy)
 
 def return_book(member, copies, borrowings):
     """Let the member return a copy and show any late fine.""" 
