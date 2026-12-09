@@ -120,11 +120,10 @@ def restore_borrowed_books(member, copies, borrowings):
         if copy is None:
             print(f"Copy {record.copy_id} not found.")
             continue
-        if record.member_id != member.member_id:
-            continue 
         copy.status = BORROWED
         copy.borrowed_by = record.member_id
-        member.borrowed_copies.append(copy.copy_id)
+        if record.member_id == member.member_id:
+            member.borrowed_copies.append(copy.copy_id)
 
 def return_book(member, copies, borrowings):
     """Let the member return a copy and show any late fine.""" 
