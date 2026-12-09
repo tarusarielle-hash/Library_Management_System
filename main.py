@@ -1,6 +1,7 @@
 # Library main file
 
 from Library_classes import Member, Book, BookCopy, Borrowing, date
+from storage import load_borrowings, save_borrowings, BORROWINGS_FILE
 
 from datetime import date
 
@@ -45,20 +46,19 @@ def read_int(prompt):
         except ValueError:
             print("Please enter a number.")
 
-
 def login(members):
-        """Ask for ID and password. Return the member, or None if it fails."""
-        for _ in range(MAX_LOGIN_ATTEMPTS):
-            member = members.get(read_int("Member ID: "))   # .get() returns None for an unknown ID instead of crashing.
-            password = input("Password: ")
+    """Ask for ID and password. Return the member, or None if it fails."""
+    for _ in range(MAX_LOGIN_ATTEMPTS):
+        member = members.get(read_int("Member ID: "))   # .get() returns None for an unknown ID instead of crashing.
+        password = input("Password: ")
 
-            if member and member.check_password(password):
-                print(f"\nWelcome, {member.first_name}!")
-                return member
+        if member and member.check_password(password):
+            print(f"\nWelcome, {member.first_name}!")
+            return member
         
-            print("Wrong ID or password.")
-            print("Too many failed attempts.")
-            return None
+        print("Wrong ID or password.")
+        print("Too many failed attempts.")
+        return None
 
 def search_book(books):
     """Ask for a title, author or genre and display matching books."""
@@ -144,7 +144,12 @@ def main():
     books, copies, members = create_sample_data() 
     # Starts empty. A record will be added each time a copy is borrowed.
     borrowings = []
-
+    try:
+        borrowings = load_borrowings(BORROWINGS_FILE)
+    except ValueError as error:
+        print(error)
+        return
+    
     member = login(members)
     if member is None:
         return # failed login, so the program ends here
@@ -175,6 +180,7 @@ def main():
             break  # leaves the while loop, which ends the program
         else:
             print("Invalid option. Please choose 1-6.")
+
 
 # Runs main() only when this file is started directly
 # not when another file imports it.
