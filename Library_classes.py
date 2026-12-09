@@ -90,7 +90,7 @@ class Member:
         else:
             return False
 
-    def borrow_copy(self, book_copy, borrowing_id):
+    def borrow_copy(self, book_copy):
         if self.is_membership_active():
             print(f"Member is: {self.membership_status} ,borrowing rejected.")
             return False
