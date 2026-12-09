@@ -136,8 +136,12 @@ def show_my_borrowings(member, borrowings):
         return
     for record in current:
         if record.days_overdue() > 0:
-            status = "OVERDUE"
+            status = f"OVERDUE by {record.days_overdue()} day(s)"
+        else:
+            remaining = (record.due_date - date.today()).days
+            status = f"{remaining} day(s) left"
         print(f"Copy {record.copy_id}: due {record.due_date} ({status})")
+
 
 def main():
     """Run the Library menu."""
