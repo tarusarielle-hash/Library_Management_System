@@ -135,7 +135,7 @@ def show_my_borrowings(member, borrowings):
         print("No borrowing copies")
         return
     for record in current:
-        if record.is_overdue():
+        if record.days_overdue():
             status = f"OVERDUE by {record.days_overdu()} day(s)"
         print(f"Copy {record.copy_id}: due {record.due_date} ({status})")
 
@@ -171,8 +171,10 @@ def main():
             show_available_copies(books, copies)
         elif choice == "3":
             borrow_book(member, copies, borrowings)
+            save_borrowings(borrowings)
         elif choice == "4":
             return_book(member, copies, borrowings)
+            save_borrowings(borrowings)
         elif choice == "5":
             show_my_borrowings(member, borrowings)
         elif choice == "6":    
