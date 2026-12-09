@@ -90,7 +90,7 @@ class Member:
         else:
             return False
 
-    def borrow_copy(self, book_copy):
+    def borrow_copy(self, book_copy, borrowing_id):
         if self.is_membership_active():
             print(f"Member is: {self.membership_status} ,borrowing rejected.")
             return False
@@ -102,15 +102,9 @@ class Member:
             return False
         if not book_copy.mark_borrowed(self.member_id):
             return False
-
-        borrowing = Borrowing(
-                    borrowing_id=f"{self.member_id}-{book_copy.copy_id}",
-                    member_id=self.member_id,
-                    copy_id=book_copy.copy_id
-                )
-        self.borrowed_copies.append(borrowing)
+        self.borrowed_copies.append(book_copy.copy_id)
         print(f"Member ID: {self.member_id} borrowed {book_copy.copy_id}.")
-        return borrowing
+        return True
 
     def return_copy(self, book_copy):
         if book_copy.copy_id not in self.borrowed_copies:
