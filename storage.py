@@ -1,12 +1,12 @@
 # Saves and loads functions
 
 import csv
-import os
 from datetime import date
 
 from Library_classes import Borrowing
 
 BORROWINGS_FILE = "data/borrowings.csv"
+
 
 def save_borrowings(borrowings):
     """Saves the record of borrowing to the csv file."""
@@ -32,6 +32,7 @@ def save_borrowings(borrowings):
                 end,
             ])
 
+
 def load_borrowings(filename):
     """Return a list of borrowed books, or an empty list if loading fails."""
     borrowings = []
@@ -50,8 +51,10 @@ def load_borrowings(filename):
     except FileNotFoundError:
         return []
     except KeyError as error:
-        raise ValueError("The saved data is damaged. A required column is missing.") from error
+        raise ValueError(
+            "A required column is missing.") from error
 
     except ValueError as error:
-        raise ValueError(f"A value in the data is invalid: {error}.") from error 
+        raise ValueError(
+            f"A value in the data is invalid: {error}.") from error
     return borrowings
