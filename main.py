@@ -3,8 +3,6 @@
 from Library_classes import Member, Book, BookCopy, Borrowing, date
 from storage import load_borrowings, save_borrowings, BORROWINGS_FILE
 
-from datetime import date
-
 MAX_LOGIN_ATTEMPTS = 3
 BORROWED = "Borrowed"
 
@@ -12,12 +10,42 @@ BORROWED = "Borrowed"
 def create_sample_data():
     """Return sample books, copies and members to test the system."""
     books = [
-        Book(1, "The Hunger Games", "Scholastic", "Suzanne Collins", "2008", "Dystopian" ),
-        Book(2, "The Sunrise of the Reaping", "Scholastic", "Suzanne Collins", "2025", "Dystopian"),
-        Book(3, "Emma", "John Murray", "Jane Austen", "1815", "Romance"),
-        Book(4, "Dune", "Chilton", "Frank Herbert", "1965", "Sci-Fi"),
-        Book(5, "The Hobbit", "Allen & Uwin", "J.R.R. Tolkien", "1937", "Fantasy"),
-        ]
+        Book(
+            1,
+            "The Hunger Games",
+            "Scholastic",
+            "Suzanne Collins",
+            "2008",
+            "Dystopian"),
+        Book(
+            2,
+            "The Sunrise of the Reaping",
+            "Scholastic",
+            "Suzanne Collins",
+            "2025",
+            "Dystopian"),
+        Book(
+            3,
+            "Emma",
+            "John Murray",
+            "Jane Austen",
+            "1815",
+            "Romance"),
+        Book(
+            4,
+            "Dune",
+            "Chilton",
+            "Frank Herbert",
+            "1965",
+            "Sci-Fi"),
+        Book(
+            5,
+            "The Hobbit",
+            "Allen & Uwin",
+            "J.R.R. Tolkien",
+            "1937",
+            "Fantasy"),
+    ]
     copies = {
         101: BookCopy(101, 1, "Good", "Shelf A"),
         102: BookCopy(102, 1, "Fair", "Shelf A"),
@@ -30,16 +58,16 @@ def create_sample_data():
     }
     members = {
         1: Member(1, True, "Ana", "Lee", date.today(), "ana@gmail.com",
-                "password125"),
+                  "password125"),
         2: Member(2, True, "Sam", "Cruz", date.today(), "sam@gmail.com",
-                "secret478"),
+                  "secret478"),
     }
     return books, copies, members
 
 
 def read_int(prompt):
     """Keep asking until the user types a whole number."""
-    # int() will raise ValueError on strings i.e "abc", which catches it and asks again
+    # int() will raise ValueError on strings, which catches it and asks again
     # instead of letting program crash
     while True:
         try:
@@ -47,26 +75,29 @@ def read_int(prompt):
         except ValueError:
             print("Please enter a number.")
 
+
 def login(members):
     """Ask for ID and password. Return the member, or None if it fails."""
     for _ in range(MAX_LOGIN_ATTEMPTS):
-        member = members.get(read_int("Member ID: "))   # .get() returns None for an unknown ID instead of crashing.
+        # .get() returns None for an unknown ID instead of crashing.
+        member = members.get(read_int("Member ID: "))
         password = input("Password: ")
 
         if member and member.check_password(password):
             print(f"\nWelcome, {member.first_name}!")
             return member
-        
+
         print("Wrong ID or password.")
         print("Too many failed attempts.")
         return None
+
 
 def search_book(books):
     """Ask for a title, author or genre and display matching books."""
     query = input("Enter a title, author, or  genre: ")
     found = False
     for book in books:
-        # matches() does the checking, 
+        # matches() does the checking,
         # and the printing.
         if book.matches(query):
             book.display()
@@ -75,6 +106,7 @@ def search_book(books):
 # Once outside the loop, the message prints once and not once per book.
     if not found:
         print("No books found.")
+
 
 def show_available_copies(books, copies):
     """Print every copy that can be borrowed right now."""
@@ -85,10 +117,11 @@ def show_available_copies(books, copies):
     for copy in copies.values():
         if copy.is_available():
             print(f" Copy {copy.copy_id}: {titles.get(copy.book_id)}"
-                f"({copy.condition}, {copy.location})")
+                  f"({copy.condition}, {copy.location})")
             found = True
     if not found:
         print(" None.")
+
 
 def borrow_book(member, copies, borrowings):
     """Let the member borrow a copy and create a Borrowing record."""
@@ -97,8 +130,9 @@ def borrow_book(member, copies, borrowings):
     if copy is None:
         print("Copy not found.")
         return
-    # The borrow_copy() function checks the membership, limit and availabilty, and
-    # returns True if the borrow went through
+    # The borrow_copy() function checks the membership,
+    #  limit and  availabilty, and
+    #  returns True if the borrow went through
     if member.borrow_copy(copy):
         # ID is the next number in the list. Dates default to today
         # and a due_date 14 days later.
@@ -108,8 +142,9 @@ def borrow_book(member, copies, borrowings):
         ) + 1
         record = Borrowing(next_borrowing_id, member.member_id, copy_id)
         borrowings.append(record)
-        print(f"Due date: {record.due_date}") 
+        print(f"Due date: {record.due_date}")
         save_borrowings(borrowings)
+
 
 def restore_borrowed_books(member, copies, borrowings):
     """Restores the books that the member borrowed."""
@@ -125,8 +160,9 @@ def restore_borrowed_books(member, copies, borrowings):
         if record.member_id == member.member_id:
             member.borrowed_copies.append(copy.copy_id)
 
+
 def return_book(member, copies, borrowings):
-    """Let the member return a copy and show any late fine.""" 
+    """Let the member return a copy and show any late fine."""
     copy_id = read_int("Enter the copy ID to return: ")
     copy = copies.get(copy_id)
     if copy is None:
@@ -144,14 +180,16 @@ def return_book(member, copies, borrowings):
             fine = record.calculate_fine()
             if fine > 0:
                 print(f"Late fine: ${fine:.2f}")
-            break  # only one record can match, so this stops the loop from looking
+            break
+        # only one record can match, so this stops the loop from looking
     save_borrowings(borrowings)
+
 
 def show_my_borrowings(member, borrowings):
     """Print the member's current loans with days remaining. """
     # Only shows the books that the member has not returned yet.
     current = [b for b in borrowings
-                if b.member_id == member.member_id and b.return_date is None]
+               if b.member_id == member.member_id and b.return_date is None]
     if not current:
         print("No borrowing copies")
         return
@@ -166,7 +204,7 @@ def show_my_borrowings(member, borrowings):
 
 def main():
     """Run the Library menu."""
-    books, copies, members = create_sample_data() 
+    books, copies, members = create_sample_data()
     # Starts empty. A record will be added each time a copy is borrowed.
     borrowings = []
     try:
@@ -174,10 +212,10 @@ def main():
     except ValueError as error:
         print(error)
         return
-    
+
     member = login(members)
     if member is None:
-        return # failed login, so the program ends here
+        return  # failed login, so the program ends here
     restore_borrowed_books(member, copies, borrowings)
 
     # Keep showing the menu until the user chooses Quit
@@ -201,7 +239,7 @@ def main():
             return_book(member, copies, borrowings)
         elif choice == "5":
             show_my_borrowings(member, borrowings)
-        elif choice == "6":    
+        elif choice == "6":
             print("Goodbye!")
             break  # leaves the while loop, which ends the program
         else:
@@ -212,4 +250,3 @@ def main():
 # not when another file imports it.
 if __name__ == "__main__":
     main()
-
