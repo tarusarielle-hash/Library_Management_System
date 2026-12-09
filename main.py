@@ -92,7 +92,7 @@ def show_available_copies(books, copies):
 
 def borrow_book(member, copies, borrowings):
     """Let the member borrow a copy and create a Borrowing record."""
-    copy_id = input("Enter the copy ID to borrow: ")
+    copy_id = read_int("Enter the copy ID to borrow: ")
     copy = copies.get(copy_id)
     if copy is None:
         print("Copy not found.")
@@ -102,9 +102,14 @@ def borrow_book(member, copies, borrowings):
     if member.borrow_copy(copy):
         # ID is the next number in the list. Dates default to today
         # and a due_date 14 days later.
-        record = Borrowing(len(borrowings) + 1, member.member_id, copy_id)
+        next_borrowing_id = max(
+            (borrowing.borrowing_id for borrowing in borrowings),
+            default=0
+        ) + 1
+        record = Borrowing(next_borrowing_id, member.member_id, copy_id)
         borrowings.append(record)
-        print(f"Due date: {record.due_date}")
+        print(f"Due date: {record.due_date}") 
+        save_borrowings(borrowings)
 
 def restore_borrowed_books(member, copies, borrowings):
     """Restores the books that the member borrowed."""
@@ -139,8 +144,9 @@ def return_book(member, copies, borrowings):
             record.record_return()
             fine = record.calculate_fine()
             if fine > 0:
-                print(f"Late fine: ${fine: .2f}")
+                print(f"Late fine: ${fine:.2f}")
             break  # only one record can match, so this stops the loop from looking
+    save_borrowings(borrowings)
 
 def show_my_borrowings(member, borrowings):
     """Print the member's current loans with days remaining. """
