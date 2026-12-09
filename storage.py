@@ -32,4 +32,26 @@ def save_borrowings(borrowings):
                 end,
             ])
 
-def load_borrowings
+def load_borrowings(filename):
+    """Return a list of borrowed books, or an empty list if loading fails."""
+    borrowings = []
+    try:
+        with open(filename, newline="", encoding="utf-8") as file:
+            for row in csv.DictReader(file):
+                end = row["return_date"]
+                borrowings.append(Borrowing(
+                    int(row["borrowing_id"]),
+                    int(row["member_id"]),
+                    int(row["copy_id"]),
+                    date.fromisoformat(row["borrow_date"]),
+                    date.fromisoformat(row["due_date"]),
+                    date.fromisoformat(end) if end else None,
+                ))
+    except FileNotFoundError:
+        return []
+    except KeyError as error:
+        raise ValueError("The saved data is damaged. A required column is missing.") from error
+
+    except ValueError as error:
+        raise ValueError(f"A value in the data is invalid {error}.") from error 
+    return borrowings
