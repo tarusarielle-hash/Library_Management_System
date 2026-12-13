@@ -34,7 +34,12 @@ def save_borrowings(borrowings):
 
 
 def load_borrowings(filename):
-    """Return a list of borrowed books, or an empty list if loading fails."""
+    """Return borrowing records.
+
+    if the file is missing, return an empty list.
+    if loading fails, raise ValueError.
+    """
+    
     borrowings = []
     try:
         with open(filename, newline="", encoding="utf-8") as file:
