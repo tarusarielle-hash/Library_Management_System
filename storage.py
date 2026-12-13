@@ -36,10 +36,10 @@ def save_borrowings(borrowings):
 def load_borrowings(filename):
     """Return borrowing records.
 
-    if the file is missing, return an empty list.
-    if loading fails, raise ValueError.
+    If the file is missing, return an empty list.
+    If loading fails, raise ValueError.
     """
-    
+
     borrowings = []
     try:
         with open(filename, newline="", encoding="utf-8") as file:
