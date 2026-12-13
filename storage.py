@@ -37,7 +37,7 @@ def load_borrowings(filename):
     """Return borrowing records.
 
     If the file is missing, return an empty list.
-    If loading fails, raise ValueError.
+    If the data is damaged or invalid, raise ValueError.
     """
 
     borrowings = []
