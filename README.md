@@ -1,7 +1,7 @@
 # Library_Management_System
-This project shows and example of a library system that handles borrowing and return of books
+This project shows an example of a library system that handles borrowing and return of books
 ### Installation and excecution:
-Python 3.15.2- no extra packages needed
+Python 3.15.2- No extra packages needed
 1. Clone the repository:
 2. Open the project folder.
 3. Run the program: `python main.py` 
