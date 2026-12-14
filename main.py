@@ -1,6 +1,6 @@
 # Library main file
 
-from Library_classes import Member, Book, BookCopy, Borrowing, date
+from library_classes import Member, Book, BookCopy, Borrowing, date
 from storage import load_borrowings, save_borrowings, BORROWINGS_FILE
 
 MAX_LOGIN_ATTEMPTS = 3
