@@ -3,7 +3,7 @@
 import csv
 from datetime import date
 
-from Library_classes import Borrowing
+from library_classes import Borrowing
 
 BORROWINGS_FILE = "data/borrowings.csv"
 
