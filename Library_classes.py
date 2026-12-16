@@ -91,6 +91,13 @@ class Member:
             return False
 
     def borrow_copy(self, book_copy):
+        """Borrow a book copy for a member.
+        Adds the book to the member's borrowed copies.
+        Nothing changes if the check fails
+        Returns:
+        True if the borrow succeeded.
+        False if the borrow is rejected.
+        """
         if self.is_membership_active():
             print(f"Member is: {self.membership_status} ,borrowing rejected.")
             return False
@@ -107,6 +114,13 @@ class Member:
         return True
 
     def return_copy(self, book_copy):
+        """Returns a borrowed book copy for member.
+        Removes the book from the borrowed copies of the member.
+        Nothing changes if check fails.
+        Returns: 
+        True if the return is successful.
+        False if the return fails.
+        """
         if book_copy.copy_id not in self.borrowed_copies:
             print("This book copy was not borrowed by this member.")
             return False
@@ -119,12 +133,14 @@ class Member:
         return True
 
     def get_borrowed_copies(self):
+        """Checks the book copies the member borrowed."""
         if not self.borrowed_copies:
             print("No borrowed copies.")
         else:
             print("Borrowed copies: ", self.borrowed_copies)
 
     def check_membership_status(self, membership_status):
+        """Checks the status of the member."""
         if not membership_status:
             return True
         else:
@@ -160,6 +176,7 @@ class Book:
         self.genre = genre
 
     def search_book(self, books):
+        """Searches for the book copy the member asks."""
         query = input("Enter a book title: ").strip().lower()
         found = False
         for book in books:
@@ -181,6 +198,7 @@ class Book:
         return any(q in field.lower() for field in fields)
 
     def to_dict(self):
+        """Convert the book's attributes into a dictionary."""
         return {
             "book_id": self.book_id,
             "title": self.title,
@@ -280,11 +298,15 @@ class Borrowing:
         self.return_date = return_date
 
     def days_overdue(self, today=None):
+        """"Calculates days that have past the due date to return the book."""
+        # Use today's date if no date is provided
         today = today or date.today()
+        # Uses the return date if available
         end = self.return_date or today
         return max(0, (end - self.due_date).days)
 
     def calculate_days_remaining(self, today=None):
+        """Calculate the number of days remaining before a book is due."""
         today = today or date.today()
         if not isinstance(today, date):
             print("Today must be a date.")
@@ -294,6 +316,7 @@ class Borrowing:
         return max(0, (self.due_date - today).days)
 
     def record_return(self, return_date=None):
+        """Record the return of a borrowed book copy."""
         return_date = return_date or date.today()
         if not isinstance(return_date, date):
             print("Return date must be a date.")
@@ -311,4 +334,7 @@ class Borrowing:
         return True
 
     def calculate_fine(self, today=None):
+        """Calculates the fine for a late return of the book copy."""
+        # Calculates with the number of days overdue
+        # multiplied by fine per day, divided by two.
         return round(self.days_overdue(today) * FINE_PER_DAY, 2)
