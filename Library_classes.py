@@ -26,19 +26,22 @@ def hash_password(password, salt=None):
     """Return a salted hash of the password as 'salt.hash' (in hex).
     If no salt is given, a new random salt is created.
     """
+    # Generate a random 16-byte salt if none is provided.
     if salt is None:
         salt = os.urandom(16)
+    # Derive a password hash using pbkdf2 with sha256
     digest = hashlib.pbkdf2_hmac(
         "sha256",
         password.encode(),
         salt,
         100_000
     )
-
+    # Store the salt and digest together in the hex format
     return f"{salt.hex()}.{digest.hex()}"
 
 
 def _check_date(value, name):
+    """Checks the format in which the date is written if it is correct."""
     if not isinstance(value, date):
         raise TypeError(f"{name} must be a date, e.g. date(2026, 12, 3).")
     return value
@@ -222,6 +225,7 @@ class Book:
 
 
 class BookCopy:
+    """A physical copy of a book."""
     def __init__(self, copy_id, book_id, condition, location,
                  status=AVAILABLE, borrowed_by=None):
         """Create a copy. New copies are available by default."""
@@ -274,6 +278,7 @@ class BookCopy:
 
 
 class Borrowing:
+    """Represents the borrowing transaction in the library system."""
     def __init__(self, borrowing_id, member_id, copy_id,
                  borrow_date=None, due_date=None, return_date=None):
         today = date.today()
